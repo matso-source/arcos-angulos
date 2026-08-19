@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcos e Ângulos</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 18px;
+            color: #dbeafe;
+        }
+
+        nav {
+            background: #1e3a8a;
+            padding: 12px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #93c5fd;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            margin-bottom: 25px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        h3 {
+            margin-top: 20px;
+            color: #172554;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .card strong {
+            display: block;
+            font-size: 22px;
+            color: #1d4ed8;
+            margin-bottom: 5px;
+        }
+
+        .formula {
+            background: #172554;
+            color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .example {
+            background: #f0fdf4;
+            border-left: 5px solid #16a34a;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        .warning {
+            background: #fff7ed;
+            border-left: 5px solid #f97316;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        ul {
+            margin-left: 25px;
+        }
+
+        .converter {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        input {
+            padding: 12px;
+            width: 180px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #resultado {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #172554;
+        }
+
+        .quiz-question {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+
+        .quiz-question button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: white;
+            color: #1f2937;
+            border: 1px solid #cbd5e1;
+        }
+
+        .quiz-question button:hover {
+            background: #dbeafe;
+        }
+
+        #pontuacao {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📐 Arcos e Ângulos</h1>
+    <p>Resumo interativo de Matemática</p>
+</header>
+
+<nav>
+    <a href="#conceitos">Conceitos</a>
+    <a href="#graus">Graus</a>
+    <a href="#radianos">Radianos</a>
+    <a href="#conversor">Conversor</a>
+    <a href="#quiz">Quiz</a>
+</nav>
+
+<main>
+
+    <section id="conceitos">
+        <h2>🔵 Conceitos básicos</h2>
+
+        <p>
+            Um <strong>arco de circunferência</strong> é uma parte da linha
+            curva da circunferência compreendida entre dois pontos.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <strong>360°</strong>
+                Uma volta completa.
+            </div>
+
+            <div class="card">
+                <strong>180°</strong>
+                Meia volta.
+            </div>
+
+            <div class="card">
+                <strong>90°</strong>
+                Um quarto de volta.
+            </div>
+
+            <div class="card">
+                <strong>0°</strong>
+                Nenhuma rotação.
+            </div>
+
+        </div>
+
+        <h3>Ângulo central</h3>
+
+        <p>
+            O <strong>ângulo central</strong> possui o vértice localizado
+            no centro da circunferência.
+        </p>
+
+        <div class="warning">
+            💡 <strong>Dica:</strong> se o vértice do ângulo está no centro
+            da circunferência, estamos falando de um ângulo central.
+        </div>
+    </section>
+
+
+    <section id="graus">
+        <h2>🔢 Medidas em graus</h2>
+
+        <p>
+            A circunferência completa é dividida em 360 partes iguais.
+            Por isso, uma volta completa corresponde a <strong>360°</strong>.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <strong>¼</strong>
+                90°
+            </div>
+
+            <div class="card">
+                <strong>½</strong>
+                180°
+            </div>
+
+            <div class="card">
+                <strong>¾</strong>
+                270°
+            </div>
+
+            <div class="card">
+                <strong>1 volta</strong>
+                360°
+            </div>
+
+        </div>
+    </section>
+
+
+    <section id="radianos">
+        <h2>π Radianos</h2>
+
+        <p>
+            O radiano é outra maneira de medir ângulos.
+            Ele relaciona o comprimento do arco com o raio da circunferência.
+        </p>
+
+        <div class="formula">
+            α = d / r
+        </div>
+
+        <p>
+            Onde:
+        </p>
+
+        <ul>
+            <li><strong>α</strong> = medida do ângulo em radianos</li>
+            <li><strong>d</strong> = comprimento do arco</li>
+            <li><strong>r</strong> = raio da circunferência</li>
+        </ul>
+
+        <h3>⭐ Relação fundamental</h3>
+
+        <div class="formula">
+            360° = 2π rad
+        </div>
+
+        <div class="formula">
+            180° = π rad
+        </div>
+    </section>
+
+
+    <section id="conversor">
+        <h2>🔄 Conversor de ângulos</h2>
+
+        <p>
+            Use a ferramenta para converter graus em radianos ou
+            radianos em graus.
+        </p>
+
+        <div class="converter">
+
+            <h3>Graus → Radianos</h3>
+
+            <input
+                type="number"
+                id="grausInput"
+                placeholder="Ex: 60"
+            >
+
+            <button onclick="grausParaRad()">
+                Converter
+            </button>
+
+
+            <h3>Radianos → Graus</h3>
+
+            <input
+                type="number"
+                id="radNumerador"
+                placeholder="Numerador"
+            >
+
+            <span>π /</span>
+
+            <input
+                type="number"
+                id="radDenominador"
+                placeholder="Denominador"
+            >
+
+            <button onclick="radParaGraus()">
+                Converter
+            </button>
+
+            <div id="resultado"></div>
+
+        </div>
+
+        <div class="example">
+
+            <strong>Exemplo:</strong>
+
+            <p>
+                60° × π/180° = π/3
+            </p>
+
+            <p>
+                Portanto:
+                <strong>60° = π/3 rad</strong>
+            </p>
+
+        </div>
+    </section>
+
+
+    <section id="quiz">
+        <h2>🧠 Teste seus conhecimentos</h2>
+
+        <div class="quiz-question">
+
+            <p>
+                <strong>1.</strong> Quantos graus existem em uma volta completa?
+            </p>
+
+            <button onclick="responder(this, false)">
+                A) 90°
+            </button>
+
+            <button onclick="responder(this, false)">
+                B) 180°
+            </button>
+
+            <button onclick="responder(this, true)">
+                C) 360°
+            </button>
+
+            <button onclick="responder(this, false)">
+                D) 720°
+            </button>
+
+        </div>
+
+
+        <div class="quiz-question">
+
+            <p>
+                <strong>2.</strong> Qual é a equivalência correta?
+            </p>
+
+            <button onclick="responder(this, false)">
+                A) 180° = 2π rad
+            </button>
+
+            <button onclick="responder(this, true)">
+                B) 180° = π rad
+            </button>
+
+            <button onclick="responder(this, false)">
+                C) 90° = π rad
+            </button>
+
+            <button onclick="responder(this, false)">
+                D) 360° = π rad
+            </button>
+
+        </div>
+
+
+        <div class="quiz-question">
+
+            <p>
+                <strong>3.</strong> Quanto vale 90° em radianos?
+            </p>
+
+            <button onclick="responder(this, true)">
+                A) π/2
+            </button>
+
+            <button onclick="responder(this, false)">
+                B) π
+            </button>
+
+            <button onclick="responder(this, false)">
+                C) 2π
+            </button>
+
+            <button onclick="responder(this, false)">
+                D) π/4
+            </button>
+
+        </div>
+
+
+        <div id="pontuacao">
+            Pontuação: 0
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <p>📚 Matemática — Arcos e Ângulos</p>
+    <p>Material de estudo</p>
+</footer>
+
+
+<script>
+
+    let pontuacao = 0;
+
+    function grausParaRad() {
+
+        let graus = Number(
+            document.getElementById("grausInput").value
+        );
+
+        if (isNaN(graus)) {
+            document.getElementById("resultado").innerText =
+                "Digite um valor válido.";
+            return;
+        }
+
+        let valor = graus / 180;
+
+        let texto;
+
+        if (valor === 0) {
+            texto = "0 rad";
+        } else if (valor === 1) {
+            texto = "π rad";
+        } else if (valor === 2) {
+            texto = "2π rad";
+        } else {
+            texto = valor + "π rad";
+        }
+
+        document.getElementById("resultado").innerText =
+            graus + "° = " + texto;
+    }
+
+
+    function radParaGraus() {
+
+        let numerador = Number(
+            document.getElementById("radNumerador").value
+        );
+
+        let denominador = Number(
+            document.getElementById("radDenominador").value
+        );
+
+        if (
+            isNaN(numerador) ||
+            isNaN(denominador) ||
+            denominador === 0
+        ) {
+            document.getElementById("resultado").innerText =
+                "Digite uma fração válida.";
+            return;
+        }
+
+        let graus = (numerador / denominador) * 180;
+
+        document.getElementById("resultado").innerText =
+            numerador + "π/" + denominador +
+            " rad = " + graus + "°";
+    }
+
+
+    function responder(botao, correta) {
+
+        if (botao.disabled) {
+            return;
+        }
+
+        if (correta) {
+
+            pontuacao++;
+
+            botao.style.background = "#dcfce7";
+            botao.style.borderColor = "#16a34a";
+
+        } else {
+
+            botao.style.background = "#fee2e2";
+            botao.style.borderColor = "#dc2626";
+
+        }
+
+        botao.disabled = true;
+
+        document.getElementById("pontuacao").innerText =
+            "Pontuação: " + pontuacao;
+    }
+
+</script>
+
+</body>
+</html>
